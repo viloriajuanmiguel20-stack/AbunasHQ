@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abunas Industries</title>
+
+<style>
+
+/* ================= GLOBAL ================= */
+body{
+  font-family: Arial, sans-serif;
+  margin:0;
+  padding:0;
+  color:#ffd700;
+
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+              url('JMbg.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+/* ================= HEADER ================= */
+header{
+  text-align:center;
+  padding:25px 10px;
+}
+
+header h1{
+  margin:0;
+  font-size:2.2rem;
+}
+
+/* ================= CATEGORY ================= */
+.category{
+  background:#111;
+  margin:10px;
+  padding:15px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  border:1px solid #ffd700;
+}
+
+.category:active{
+  background:#222;
+}
+
+.products{
+  display:none;
+  margin:0 10px 20px 10px;
+}
+
+/* ================= PRODUCT CARD ================= */
+.product-card{
+  background:#1a1a1a;
+  padding:15px;
+  margin:10px 0;
+  border-radius:10px;
+  border:1px solid #ffd700;
+}
+
+.options label{
+  display:block;
+  margin:6px 0;
+}
+
+.product-card button{
+  margin-top:8px;
+  padding:6px 12px;
+  border:none;
+  border-radius:6px;
+  background:#ffd700;
+  color:#000;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* ================= CART BUTTON ================= */
+.checkout-btn{
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  padding:10px 16px;
+  background:#ffd700;
+  border:none;
+  border-radius:6px;
+  font-weight:bold;
+  color:#000;
+}
+
+/* ================= MINI CART ================= */
+#cartPanel{
+  position:fixed;
+  bottom:60px;
+  right:15px;
+  width:240px;
+  background:#111;
+  border:1px solid #ffd700;
+  border-radius:8px;
+  padding:10px;
+  display:none;
+}
+
+#cartPanel h3{
+  margin-top:0;
+}
+
+#cartItems{
+  list-style:none;
+  padding:0;
+  max-height:150px;
+  overflow:auto;
+  font-size:14px;
+}
+
+#cartPanel button{
+  width:100%;
+  margin-top:5px;
+  padding:6px;
+  border:none;
+  border-radius:6px;
+  background:#ffd700;
+  color:#000;
+  font-weight:bold;
+}
+
+.close-btn{
+  background:#444 !important;
+  color:#fff !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ABUNAS INDUSTRIES</h1>
+  <p>Premium PC Components</p>
+</header>
+
+<!-- MONITORS -->
+<div class="category" onclick="toggleCategory('monitor')">Monitors ▼</div>
+<div class="products" id="monitor">
+  <div class="product-card">
+    <h3>Gaming Monitor</h3>
+    <div class="options">
+      <label><input type="radio" name="monitor" value="24in 75Hz|4500"> 24in – ₱4,500</label>
+      <label><input type="radio" name="monitor" value="27in 144Hz|9500"> 27in – ₱9,500</label>
+      <label><input type="radio" name="monitor" value="32in 165Hz|15000"> 32in – ₱15,000</label>
+    </div>
+    <button onclick="addToCart(this,'Monitor')">Add</button>
+  </div>
+</div>
+
+<!-- CPU -->
+<div class="category" onclick="toggleCategory('cpu')">CPU ▼</div>
+<div class="products" id="cpu">
+  <div class="product-card">
+    <h3>Processor</h3>
+    <div class="options">
+      <label><input type="radio" name="cpu" value="Ryzen 5|8500"> Ryzen 5 – ₱8,500</label>
+      <label><input type="radio" name="cpu" value="Ryzen 7|14500"> Ryzen 7 – ₱14,500</label>
+      <label><input type="radio" name="cpu" value="Ryzen 9|23000"> Ryzen 9 – ₱23,000</label>
+    </div>
+    <button onclick="addToCart(this,'CPU')">Add</button>
+  </div>
+</div>
+
+<!-- GPU -->
+<div class="category" onclick="toggleCategory('gpu')">GPU ▼</div>
+<div class="products" id="gpu">
+  <div class="product-card">
+    <h3>Graphics Card</h3>
+    <div class="options">
+      <label><input type="radio" name="gpu" value="RTX 3050|15000"> RTX 3050 – ₱15,000</label>
+      <label><input type="radio" name="gpu" value="RTX 4060|23000"> RTX 4060 – ₱23,000</label>
+      <label><input type="radio" name="gpu" value="RTX 4070|38000"> RTX 4070 – ₱38,000</label>
+    </div>
+    <button onclick="addToCart(this,'GPU')">Add</button>
+  </div>
+</div>
+
+<!-- RAM -->
+<div class="category" onclick="toggleCategory('ram')">RAM ▼</div>
+<div class="products" id="ram">
+  <div class="product-card">
+    <h3>Memory</h3>
+    <div class="options">
+      <label><input type="radio" name="ram" value="8GB|1500"> 8GB – ₱1,500</label>
+      <label><input type="radio" name="ram" value="16GB|3000"> 16GB – ₱3,000</label>
+      <label><input type="radio" name="ram" value="32GB|6000"> 32GB – ₱6,000</label>
+    </div>
+    <button onclick="addToCart(this,'RAM')">Add</button>
+  </div>
+</div>
+
+<!-- COOLER -->
+<div class="category" onclick="toggleCategory('cooler')">Cooler ▼</div>
+<div class="products" id="cooler">
+  <div class="product-card">
+    <h3>Cooling</h3>
+    <div class="options">
+      <label><input type="radio" name="cooler" value="Air Cooler|1200"> Air – ₱1,200</label>
+      <label><input type="radio" name="cooler" value="240mm AIO|4500"> 240mm – ₱4,500</label>
+      <label><input type="radio" name="cooler" value="360mm AIO|7000"> 360mm – ₱7,000</label>
+    </div>
+    <button onclick="addToCart(this,'Cooler')">Add</button>
+  </div>
+</div>
+
+<!-- PSU -->
+<div class="category" onclick="toggleCategory('psu')">PSU ▼</div>
+<div class="products" id="psu">
+  <div class="product-card">
+    <h3>Power Supply</h3>
+    <div class="options">
+      <label><input type="radio" name="psu" value="550W Bronze|2800"> 550W – ₱2,800</label>
+      <label><input type="radio" name="psu" value="750W Gold|5200"> 750W – ₱5,200</label>
+      <label><input type="radio" name="psu" value="850W Platinum|7800"> 850W – ₱7,800</label>
+    </div>
+    <button onclick="addToCart(this,'PSU')">Add</button>
+  </div>
+</div>
+
+<!-- CART -->
+<button class="checkout-btn" onclick="toggleCart()">Cart 🛒</button>
+
+<div id="cartPanel">
+  <h3>Your Cart</h3>
+  <ul id="cartItems"></ul>
+  <button onclick="checkout()">Checkout</button>
+  <button class="close-btn" onclick="toggleCart()">Close</button>
+</div>
+
+<script>
+
+let cart = [];
+
+function toggleCategory(id){
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+function toggleCart(){
+  const cartBox = document.getElementById("cartPanel");
+  cartBox.style.display = cartBox.style.display === "block" ? "none" : "block";
+}
+
+function addToCart(btn, product){
+  const radios = btn.parentElement.querySelectorAll("input[type='radio']");
+  let selected = null;
+
+  radios.forEach(r => { if(r.checked) selected = r; });
+
+  if(!selected){
+    alert("Select an option first.");
+    return;
+  }
+
+  const [variant, price] = selected.value.split("|");
+  cart.push({name:product, variant, price:parseInt(price)});
+  selected.checked = false;
+  updateCart();
+}
+
+function updateCart(){
+  const ul = document.getElementById("cartItems");
+  ul.innerHTML = "";
+  let total = 0;
+
+  cart.forEach(item=>{
+    total += item.price;
+    const li = document.createElement("li");
+    li.textContent = `${item.name} (${item.variant}) - ₱${item.price}`;
+    ul.appendChild(li);
+  });
+
+  const totalLi = document.createElement("li");
+  totalLi.style.fontWeight = "bold";
+  totalLi.textContent = "Total: ₱" + total;
+  ul.appendChild(totalLi);
+}
+
+function checkout(){
+  if(cart.length === 0){
+    alert("Cart is empty!");
+    return;
+  }
+  alert("Order placed!");
+  cart = [];
+  updateCart();
+  toggleCart();
+}
+
+</script>
+
+</body>
+</html>

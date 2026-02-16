@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rei's Gear & Vapes</title>
+<style>
+/* Base Styles */
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 0;
+  background:
+    linear-gradient(rgba(20,0,15,0.35), rgba(20,0,15,0.35)),
+    url('rei.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+}
+header {
+  background: transparent;
+  color: #fff;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+header h1 {
+  margin:0;
+  font-size:2.5rem;
+  text-shadow: 0 0 12px rgba(255,0,140,0.8);
+}
+
+header p {
+  margin-top:8px;
+  font-size:1.2rem;
+  color:#ffd6eb;
+  text-shadow: 0 0 10px rgba(255,0,140,0.6);
+}
+
+nav {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  background: transparent;
+  gap:10px;
+  padding:10px;
+}
+nav button {
+  background:#ff3399;
+  border:none;
+  border-radius:8px;
+  padding:8px 12px;
+  color:#fff;
+  cursor:pointer;
+  transition:0.2s;
+}
+nav button:hover { background:#ff1a75; }
+
+/* Section & Category Toggle */
+section { max-width:1200px; margin:20px auto; padding:0 20px; }
+.category-toggle {
+  background:#440025;
+  padding:12px 15px;
+  margin:10px 0;
+  border:none;
+  border-radius:8px;
+  font-size:1.1rem;
+  font-weight:bold;
+  color:#ffd6eb;
+  cursor:pointer;
+  width:100%;
+  text-align:left;
+  transition:0.2s;
+}
+.category-toggle:hover { background:#ff1a75; }
+.category-content { display:none; padding:10px 0; }
+
+/* Product Cards */
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+}
+.product-card {
+  background:#22001a;
+  border:1px solid #ff3399;
+  border-radius:12px;
+  padding:12px;
+  text-align:center;
+  transition:0.2s;
+  cursor:pointer;
+}
+.product-card:hover { transform:scale(1.05); box-shadow:0 5px 12px rgba(255,51,153,0.5); }
+.product-name { font-weight:bold; margin-top:5px; font-size:1rem; }
+.product-desc { font-size:0.85rem; margin:4px 0; color:#ffb3d1; }
+.product-price { color:#ff3399; font-weight:bold; margin-top:3px; }
+.add-cart-btn {
+  margin-top:6px;
+  padding:6px 10px;
+  background:#ff1a75;
+  border:none;
+  border-radius:6px;
+  color:#fff;
+  cursor:pointer;
+  font-size:0.9rem;
+}
+.add-cart-btn:hover { background:#ff66b3; }
+
+/* Checkout Panel */
+.checkout-panel{
+  position:fixed;
+  top:0;
+  left:-400px;
+  width:320px;
+  height:100%;
+  background:#1a0011;
+  box-shadow:5px 0 15px rgba(0,0,0,0.4);
+  padding:20px;
+  transition:left 0.4s ease;
+  z-index:1000;
+  color:#fff;
+}
+.checkout-panel.open{ left:0; }
+.checkout-panel h2{ margin-top:0; color:#ff66b3; }
+.checkout-panel input, .checkout-panel textarea{
+  width:100%;
+  padding:8px;
+  margin-bottom:10px;
+  border-radius:6px;
+  border:none;
+  background:#330014;
+  color:#fff;
+}
+.checkout-overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  z-index:999;
+}
+.checkout-overlay.active{ display:block; }
+
+/* Footer */
+footer {
+  background: transparent;
+  color:#ffd6eb;
+  text-align:center;
+  padding:20px;
+  margin-top:40px;
+  font-size:0.9rem;
+  text-shadow: 0 0 10px rgba(255,0,140,0.6);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Rei's Gear & Vapes 🏍️</h1>
+  <p>Motorcycle Parts, Vapes & Drinks — Your Dark Pink Haven</p>
+</header>
+
+<nav>
+  <button onclick="scrollToCategory('motorcycle')">Motorcycle Parts</button>
+  <button onclick="scrollToCategory('vapes')">Vapes</button>
+  <button onclick="scrollToCategory('drinks')">Drinks</button>
+</nav>
+
+<!-- Motorcycle Parts -->
+<section id="motorcycle">
+  <button class="category-toggle">🏍️ Motorcycle Parts</button>
+  <div class="category-content">
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-name">12V Bike Battery</div>
+        <div class="product-desc">Compact rechargeable battery, fits most motorcycles.</div>
+        <div class="product-price">₱1,500</div>
+        <button class="add-cart-btn" onclick="addToCart('12V Bike Battery',1500)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <div class="product-name">Chain (520 Size)</div>
+        <div class="product-desc">Durable steel motorcycle chain, 120 links.</div>
+        <div class="product-price">₱850</div>
+        <button class="add-cart-btn" onclick="addToCart('Chain 520',850)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <div class="product-name">Brake Pads</div>
+        <div class="product-desc">Ceramic brake pads for smooth stopping power.</div>
+        <div class="product-price">₱650</div>
+        <button class="add-cart-btn" onclick="addToCart('Brake Pads',650)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <div class="product-name">Spark Plug Set</div>
+        <div class="product-desc">High-performance plugs, 4 pieces per set.</div>
+        <div class="product-price">₱400</div>
+        <button class="add-cart-btn" onclick="addToCart('Spark Plug Set',400)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <div class="product-name">Throttle Cable</div>
+        <div class="product-desc">Universal throttle cable, flexible and long-lasting.</div>
+        <div class="product-price">₱300</div>
+        <button class="add-cart-btn" onclick="addToCart('Throttle Cable',300)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <div class="product-name">Chain Lube (200ml)</div>
+        <div class="product-desc">Protects chain, reduces wear and tear.</div>
+        <div class="product-price">₱250</div>
+        <button class="add-cart-btn" onclick="addToCart('Chain Lube',250)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Vapes -->
+<section id="vapes">
+  <button class="category-toggle">💨 Vapes</button>
+  <div class="category-content">
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-name">Red Horse Vape Juice</div>
+        <div class="product-desc">Flavorful vape juice inspired by Red Horse beer, 30ml.</div>
+        <div class="product-price">₱350</div>
+        <button class="add-cart-btn" onclick="addToCart('Red Horse Vape Juice',350)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <div class="product-name">Matcha Vape Juice</div>
+        <div class="product-desc">Green tea flavor, 30ml bottle, smooth throat hit.</div>
+        <div class="product-price">₱400</div>
+        <button class="add-cart-btn" onclick="addToCart('Matcha Vape Juice',400)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <div class="product-name">Pod System Starter</div>
+        <div class="product-desc">Refillable pod, perfect for beginners.</div>
+        <div class="product-price">₱1,200</div>
+        <button class="add-cart-btn" onclick="addToCart('Pod System Starter',1200)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <div class="product-name">Disposable Vape Pack (5pcs)</div>
+        <div class="product-desc">Ready-to-use, multiple flavors included.</div>
+        <div class="product-price">₱1,000</div>
+        <button class="add-cart-btn" onclick="addToCart('Disposable Vape Pack',1000)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <div class="product-name">Vape Pod Refills (5pcs)</div>
+        <div class="product-desc">Refills for your pod system, various flavors.</div>
+        <div class="product-price">₱450</div>
+        <button class="add-cart-btn" onclick="addToCart('Vape Pod Refills',450)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Drinks -->
+<section id="drinks">
+  <button class="category-toggle">🍺 Drinks</button>
+  <div class="category-content">
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-name">Red Horse Beer 500ml</div>
+        <div class="product-desc">Strong and crisp, ideal for chilling.</div>
+        <div class="product-price">₱95</div>
+        <button class="add-cart-btn" onclick="addToCart('Red Horse Beer 500ml',95)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <div class="product-name">Energy Drink (250ml)</div>
+        <div class="product-desc">Boost your energy instantly.</div>
+        <div class="product-price">₱70</div>
+        <button class="add-cart-btn" onclick="addToCart('Energy Drink',70)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <div class="product-name">Soda Pack (3 x 330ml)</div>
+        <div class="product-desc">Assorted flavors, family pack.</div>
+        <div class="product-price">₱180</div>
+        <button class="add-cart-btn" onclick="addToCart('Soda Pack',180)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <div class="product-name">Red Horse Beer 330ml</div>
+        <div class="product-desc">Smaller size, same strong taste.</div>
+        <div class="product-price">₱60</div>
+        <button class="add-cart-btn" onclick="addToCart('Red Horse Beer 330ml',60)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Checkout Button & Overlay -->
+<button class="add-cart-btn" style="position:fixed;bottom:20px;left:20px;">Checkout</button>
+<div class="checkout-overlay" onclick="closeCheckout()"></div>
+<div class="checkout-panel" id="checkoutPanel">
+  <h2>Checkout</h2>
+  <input type="text" placeholder="Full Name">
+  <input type="text" placeholder="Address">
+  <input type="text" placeholder="Phone Number">
+  <textarea placeholder="Additional Notes"></textarea>
+  <button onclick="submitOrder()">Place Order</button>
+  <button onclick="closeCheckout()" style="background:#444;margin-top:5px;">Cancel</button>
+</div>
+
+<footer>
+  <p>Email: info@reisgear.com</p>
+  <p>Phone: +63 912 345 6789</p>
+  <p>Address: 456 Pink Street, Metro Manila, Philippines</p>
+  <p>© 2026 Rei's Gear & Vapes</p>
+</footer>
+
+<script>
+// Category toggle
+document.querySelectorAll('.category-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const content = btn.nextElementSibling;
+    content.style.display = content.style.display === 'block' ? 'none' : 'block';
+  });
+});
+
+// Scroll to category
+function scrollToCategory(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+// Checkout panel
+function openCheckout(){ document.getElementById('checkoutPanel').classList.add('open'); document.querySelector('.checkout-overlay').classList.add('active'); }
+function closeCheckout(){ document.getElementById('checkoutPanel').classList.remove('open'); document.querySelector('.checkout-overlay').classList.remove('active'); }
+function submitOrder(){ alert('Order submitted successfully!'); closeCheckout(); }
+
+// Add to cart (dummy)
+function addToCart(name, price){ alert(name+' added to cart for ₱'+price); openCheckout(); }
+
+// Checkout button fixed
+document.querySelectorAll('.add-cart-btn').forEach(btn=>{
+  if(btn.innerText==='Checkout'){ btn.addEventListener('click', openCheckout);}
+});
+</script>
+
+</body>
+</html>

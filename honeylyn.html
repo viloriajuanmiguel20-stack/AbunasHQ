@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honeylyn's Skincare - Dark Mode</title>
+<style>
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: 
+    linear-gradient(rgba(20,20,20,0.75), rgba(20,20,20,0.75)),
+    url('HNYbg.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #f0e6f6;
+}
+header {
+  background: transparent;
+  color: #f0e6f6;
+  padding: 40px 20px;
+  text-align: center;
+}
+header h1 { margin:0; font-size:2.5rem; }
+header p { margin-top:10px; font-size:1.2rem; color:#ff99ff; }
+
+section { max-width:1200px; margin:20px auto; padding:10px 20px; }
+
+.category {
+  background:#330033;
+  padding:15px;
+  border-radius:12px;
+  margin:10px 0;
+  cursor:pointer;
+  font-weight:bold;
+  color:#ff99ff;
+  transition: background 0.3s;
+}
+.category:hover { background:#660066; }
+
+.products { display:none; margin-top:10px; }
+
+.product-card {
+  background:#2a2a2a;
+  border:1px solid #660066;
+  border-radius:10px;
+  padding:10px;
+  margin:10px 0;
+}
+.product-card label {
+  display:block;
+  margin:5px 0;
+}
+.product-card button {
+  margin-top:5px;
+  background:#ff66cc;
+  color:white;
+  border:none;
+  padding:8px 12px;
+  border-radius:6px;
+  cursor:pointer;
+}
+.product-card button:hover { background:#e600a3; }
+
+.checkout-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  padding:12px 18px;
+  background:#ff66cc;
+  color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  z-index:1000;
+}
+
+/* Checkout Panel */
+.checkout-panel{
+  position:fixed;
+  top:0;
+  right:-400px;
+  width:320px;
+  height:100%;
+  background:#1f1f1f;
+  color:#f0e6f6;
+  box-shadow:-5px 0 15px rgba(0,0,0,0.5);
+  padding:20px;
+  transition:right 0.4s ease;
+  z-index:1001;
+}
+.checkout-panel.open{ right:0; }
+.checkout-panel h2{ color:#ff99ff; margin-top:0; }
+.checkout-panel input,
+.checkout-panel textarea{ width:100%; padding:8px; margin-bottom:10px; background:#2a2a2a; color:#f0e6f6; border:none; border-radius:6px; }
+
+.checkout-overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  z-index:1000;
+}
+.checkout-overlay.active{ display:block; }
+
+/* Toggle product details */
+.product-options{ display:none; margin-top:5px; padding-left:10px; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>Honeylyn's Skincare</h1>
+<p>Gentle care, glowing skin, happy you</p>
+</header>
+
+<section>
+<div class="category" onclick="toggleProducts('cleansers')">Cleansers</div>
+<div class="products" id="cleansers">
+  <div class="product-card">
+    <strong>Foaming Cleanser</strong>
+    <p>Gentle foaming cleanser for daily use.</p>
+    <button onclick="toggleOptions(this)">View Options</button>
+    <div class="product-options">
+      <label><input type="checkbox"> 100ml - ₱250</label>
+      <label><input type="checkbox"> 200ml - ₱450</label>
+      <label><input type="checkbox"> 500ml - ₱1000</label>
+      <button onclick="addToCart('Foaming Cleanser')">Add to Cart</button>
+    </div>
+  </div>
+  <div class="product-card">
+    <strong>Cleansing Gel</strong>
+    <p>Refreshing gel cleanser for combination skin.</p>
+    <button onclick="toggleOptions(this)">View Options</button>
+    <div class="product-options">
+      <label><input type="checkbox"> 120ml - ₱300</label>
+      <label><input type="checkbox"> 250ml - ₱550</label>
+      <button onclick="addToCart('Cleansing Gel')">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<div class="category" onclick="toggleProducts('toners')">Toners</div>
+<div class="products" id="toners">
+  <div class="product-card">
+    <strong>Hydrating Toner</strong>
+    <p>Soft toner enriched with aloe vera.</p>
+    <button onclick="toggleOptions(this)">View Options</button>
+    <div class="product-options">
+      <label><input type="checkbox"> 100ml - ₱280</label>
+      <label><input type="checkbox"> 250ml - ₱500</label>
+      <button onclick="addToCart('Hydrating Toner')">Add to Cart</button>
+    </div>
+  </div>
+  <div class="product-card">
+    <strong>Balancing Toner</strong>
+    <p>Removes excess oil, restores pH balance.</p>
+    <button onclick="toggleOptions(this)">View Options</button>
+    <div class="product-options">
+      <label><input type="checkbox"> 120ml - ₱320</label>
+      <label><input type="checkbox"> 250ml - ₱550</label>
+      <button onclick="addToCart('Balancing Toner')">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<div class="category" onclick="toggleProducts('serums')">Serums</div>
+<div class="products" id="serums">
+  <div class="product-card">
+    <strong>Vitamin C Serum</strong>
+    <p>Brightening serum for radiant skin.</p>
+    <button onclick="toggleOptions(this)">View Options</button>
+    <div class="product-options">
+      <label><input type="checkbox"> 30ml - ₱600</label>
+      <label><input type="checkbox"> 50ml - ₱950</label>
+      <button onclick="addToCart('Vitamin C Serum')">Add to Cart</button>
+    </div>
+  </div>
+  <div class="product-card">
+    <strong>Hyaluronic Acid Serum</strong>
+    <p>Deep hydration, suitable for all skin types.</p>
+    <button onclick="toggleOptions(this)">View Options</button>
+    <div class="product-options">
+      <label><input type="checkbox"> 30ml - ₱650</label>
+      <label><input type="checkbox"> 50ml - ₱1000</label>
+      <button onclick="addToCart('Hyaluronic Acid Serum')">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<div class="category" onclick="toggleProducts('moisturizers')">Moisturizers & Creams</div>
+<div class="products" id="moisturizers">
+  <div class="product-card">
+    <strong>Daily Moisturizer</strong>
+    <p>Lightweight cream for everyday use.</p>
+    <button onclick="toggleOptions(this)">View Options</button>
+    <div class="product-options">
+      <label><input type="checkbox"> 50ml - ₱400</label>
+      <label><input type="checkbox"> 100ml - ₱750</label>
+      <button onclick="addToCart('Daily Moisturizer')">Add to Cart</button>
+    </div>
+  </div>
+  <div class="product-card">
+    <strong>Night Repair Cream</strong>
+    <p>Rich cream for overnight rejuvenation.</p>
+    <button onclick="toggleOptions(this)">View Options</button>
+    <div class="product-options">
+      <label><input type="checkbox"> 50ml - ₱500</label>
+      <label><input type="checkbox"> 100ml - ₱900</label>
+      <button onclick="addToCart('Night Repair Cream')">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- Checkout Button -->
+<button class="checkout-btn" onclick="openCheckout()">Checkout</button>
+
+<!-- Overlay -->
+<div class="checkout-overlay" onclick="closeCheckout()"></div>
+
+<!-- Checkout Panel -->
+<div class="checkout-panel" id="checkoutPanel">
+<h2>Checkout</h2>
+<input type="text" placeholder="Full Name">
+<input type="text" placeholder="Address">
+<input type="text" placeholder="Phone Number">
+<textarea placeholder="Additional Notes"></textarea>
+<button onclick="submitOrder()">Place Order</button>
+<button onclick="closeCheckout()" style="background:#999; margin-top:5px;">Cancel</button>
+</div>
+
+<footer>
+<p>Email: info@honeylynskincare.com</p>
+<p>Phone: +63 912 345 6789</p>
+<p>Address: 456 Glow Street, Manila, Philippines</p>
+<p>© 2026 Honeylyn's Skincare</p>
+</footer>
+
+<script>
+function toggleProducts(id){
+  const elem = document.getElementById(id);
+  elem.style.display = (elem.style.display === 'block') ? 'none' : 'block';
+}
+
+function toggleOptions(btn){
+  const options = btn.nextElementSibling;
+  options.style.display = (options.style.display === 'block') ? 'none' : 'block';
+}
+
+function addToCart(product){
+  alert(product + " added to cart!");
+}
+
+function openCheckout(){
+  document.getElementById("checkoutPanel").classList.add("open");
+  document.querySelector(".checkout-overlay").classList.add("active");
+}
+
+function closeCheckout(){
+  document.getElementById("checkoutPanel").classList.remove("open");
+  document.querySelector(".checkout-overlay").classList.remove("active");
+}
+
+function submitOrder(){
+  alert("Order submitted successfully!");
+  closeCheckout();
+}
+</script>
+
+</body>
+</html>
